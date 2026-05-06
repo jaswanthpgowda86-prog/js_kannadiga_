@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>For You ❤️</title>
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            font-family: Arial;
+            color: white;
+            text-align: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-size: cover;
+            background-position: center;
+            transition: 1s;
+
+            /* ✨ Makes text visible without black box */
+            text-shadow: 0 0 10px black;
+        }
+
+        /* ❌ Removed black background */
+        .box {
+            background: none;
+            padding: 20px;
+            border-radius: 15px;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 18px;
+            margin: 10px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        #no {
+            position: absolute;
+        }
+    </style>
+</head>
+
+<body onclick="playMusic()">
+
+<audio id="bgm" loop>
+    <source src="love.mp3">
+</audio>
+
+<div id="content" class="box"></div>
+
+<script>
+
+let started = false;
+
+// 🎵 MUSIC FIX (mobile)
+function playMusic(){
+    if(!started){
+        document.getElementById("bgm").play();
+        started = true;
+    }
+}
+
+// 📸 BACKGROUND IMAGES
+let photos = [
+    "photo1.jpg",
+    "photo2.jpg",
+    "photo3.jpg",
+    "photo4.jpg",
+    "photo5.jpg",
+    "photo6.jpg",
+    "photo7.jpg",
+    "photo8.jpg"
+];
+
+// 🎬 PAGE CONTROLLER
+let page = 0;
+
+function showPage(){
+
+    document.body.style.backgroundImage = "url('" + photos[page] + "')";
+
+    if(page == 0){
+        content.innerHTML = `
+            <h1>Hey My Love 💕</h1>
+            <p>I made something special for you...</p>
+            <button onclick="next()">Open💖</button>
+        `;
+    }
+
+    else if(page == 1){
+        content.innerHTML = `
+            <h2>I need to say something to you💖</h2>
+            <button onclick="next()">Sure😍</button>
+            <button id="no" onmouseover="moveNo()">No 😅</button>
+        `;
+    }
+
+    else if(page == 2){
+        content.innerHTML = `
+            <h1>Will You Be Mine Forever? 💍</h1>
+            <button onclick="next()">Yes ❤️</button>
+            <button id="no" onmouseover="moveNo()">No 😅</button>
+        `;
+    }
+
+    else if(page == 3){
+        content.innerHTML = `
+            <h2>Your Smile 😊</h2>
+            <p>Makes my heart melt whenever I see</p>
+            <button onclick="next()">Next </button>
+        `;
+    }
+
+    else if(page == 4){
+        content.innerHTML = `
+            <h2>Special Moments 💫</h2>
+            <p>is when I saw you in the class for the first time</p>
+            <button onclick="next()">Next </button>
+        `;
+    }
+
+    else if(page == 5){
+        content.innerHTML = `
+            <h2>I loved❤️</h2>
+            <p>With a love that was more than love</p>
+            <button onclick="next()"> ➡️</button>
+        `;
+    }
+
+    else if(page == 6){
+        content.innerHTML = `
+            <h2> Together  is easy 💍</h2>
+            <p>But To get you was difficult </p>
+            <button onclick="next()">Next ➡️</button>
+        `;
+    }
+
+    else if(page == 7){
+        content.innerHTML = `
+            <h1>I LOVE YOU ❤️</h1>
+            <p>More than I have have ever found a way to say to you 💖</p>
+        `;
+    }
+}
+
+// NEXT BUTTON
+function next(){
+    page++;
+    showPage();
+}
+
+// 😜 NO BUTTON RUN
+function moveNo(){
+    let btn = document.getElementById("no");
+    btn.style.top = Math.random() * window.innerHeight + "px";
+    btn.style.left = Math.random() * window.innerWidth + "px";
+}
+
+// START
+showPage();
+
+</script>
+
+</body>
+</html>
